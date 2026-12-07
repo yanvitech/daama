@@ -12,14 +12,15 @@ class DatabaseSeeder extends Seeder
 
     /**
      * Seed the application's database.
+     *
+     * Le compte de démonstration permet d'ouvrir l'application en local.
+     * Il n'est jamais créé en production : voir docs/HYPOTHESES.md.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::query()->firstOrCreate(
+            ['email' => 'patron@daama.bj'],
+            ['name' => 'Patron du dépôt', 'password' => 'daama2026'],
+        );
     }
 }

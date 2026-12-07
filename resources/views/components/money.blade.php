@@ -10,11 +10,12 @@
     $amountClasses = match ($size) {
         'display' => 'text-display',
         'h2' => 'text-h2',
+        'h3' => 'text-h3',
         'dense' => 'text-dense',
         default => 'text-body',
     };
 
-    $unitClasses = in_array($size, ['display', 'h2'], true) ? 'text-dense' : 'text-badge';
+    $unitClasses = in_array($size, ['display', 'h2', 'h3'], true) ? 'text-dense' : 'text-badge';
 @endphp
 
 <span {{ $attributes->class(['num whitespace-nowrap', $amountClasses]) }}>{{ \App\Support\Money::amount($value) }}<span class="ml-1 font-bold text-ink-3 {{ $unitClasses }}">{{ \App\Support\Money::CURRENCY }}</span></span>

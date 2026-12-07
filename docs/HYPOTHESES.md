@@ -42,3 +42,29 @@ le pré-cache du fichier de police.
 - Hauteur des contrôles : 44 px, cible tactile recommandée sur mobile.
 - Le sélecteur du thème sombre est `[data-theme='dark']` au lieu de
   `html[data-theme='dark']`, uniquement pour permettre l'aperçu côte à côte.
+
+## 6. Connexion : e-mail + mot de passe (provisoire)
+
+L'addendum prévoit un accès **téléphone + PIN** pour le patron comme pour le livreur.
+L'écran livré utilise `email` + `mot de passe`, faute du module « employés » (téléphone,
+PIN, rôles) qui arrive plus tard. La route, le contrôleur et la vue sont déjà en place :
+le passage au téléphone + PIN ne touchera que le formulaire et la requête d'authentification.
+
+## 7. Compte de démonstration
+
+`database/seeders/DatabaseSeeder.php` crée `patron@daama.bj` / `daama2026` en local.
+Ce compte n'est **pas** destiné à la production : il sera supprimé quand la création de
+dépôt (inscription du patron) sera livrée.
+
+## 8. Tableau de bord : données de démonstration
+
+Les chiffres affichés viennent de `Owner\DashboardController`, dans des méthodes
+explicitement nommées « demo ». Ils servent à juger la mise en page ; ils ne proviennent
+d'aucune table et ne doivent pas être lus comme les chiffres d'un vrai dépôt. Ils seront
+remplacés par les requêtes réelles à l'étape « domaines métier ».
+
+## 9. Multi-dépôts : `depot_id` pas encore présent
+
+L'écran affiche « Dépôt Cotonou » en dur. La colonne `depot_id` et le scoping strict
+arrivent avec les premières tables métier ; aucun écran livré ici ne lit de données
+partagées entre dépôts.
